@@ -1,0 +1,37 @@
+<c:FragmentDefinition 
+    xmlns="sap.m" 
+    xmlns:c="sap.ui.core">
+    <Dialog id="idDialog" title="Carrier List" contentWidth="50%"> 
+        <content>
+            <Table id="idCarrierTable"
+                    inset="false"
+                    items="{/Carriers}"
+                    mode="SingleSelectLeft"
+                    width="auto">
+                <columns>
+                    <Column
+                            width="12em">
+                        <Text text="Carrier ID" />
+                    </Column>
+                    <Column
+                            width="12em">
+                        <Text text="Carrier Name" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{Carrid}" />
+                            <Text text="{Carrname}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <buttons>
+            <Button text="OK" press=".onOKButton" />
+            <Button text="close" press=".onClose" />
+        </buttons>
+        
+    </Dialog>
+</c:FragmentDefinition >

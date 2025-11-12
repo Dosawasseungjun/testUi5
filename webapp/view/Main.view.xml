@@ -1,0 +1,73 @@
+<mvc:View controllerName="exam.excode30.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+	xmlns:u="sap.ui.unified"
+	xmlns:c="sap.ui.core"
+	xmlns:p="sap.m.plugins"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    >
+	<!--1번 문제 : 메인화면 레이아웃 구성-->
+    <Page   
+		showHeader="false"
+		enableScrolling="false"
+		class="sapUiContentPadding">
+		<content>
+			<t:Table
+				rows="{selected>/results}"
+				selectionMode="MultiToggle"
+				paste="onPaste"
+                class = "sapUiMediumMargin"
+                id="idSelectedTable"
+				ariaLabelledBy="title">
+				<t:extension>
+					<OverflowToolbar style="Clear">
+						<Title id="title" text="Carrier List"/>
+                        <ToolbarSpacer />                        
+                        <Button text="Add Carrier" press=".onAddCarrier"/>
+                        <Button text="Delete" press=".onDelete"/>
+					</OverflowToolbar>
+				</t:extension>
+				<t:columns>
+					<t:Column width="20%">
+						<Label text="Carrier ID" />
+						<t:template>
+							<Text text="{selected>Carrid}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					
+                    <t:Column width="20%">
+						<Label text="Carrier Name" />
+						<t:template>
+							<Text text="{selected>Carrname}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+                    <t:Column width="20%">
+						<Label text="Currency Code" />
+						<t:template>
+							<Text text="{selected>Currcode}" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+                    <t:Column width="20%">
+						<Label text="Url" />
+						<t:template>
+							<Text text="{selected>Url}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<!-- 4번 문제 : 버튼 컬럼 추가 및 화면 이동 & expression binding-->
+                    <t:Column width="20%">
+						<Label text="Flight Info" />
+						<t:template>
+							<Button text="Flight Info" enabled="{= ${selected>to_schedules/results/length} &gt; 0}" press=".onDetailButtonPress"/>
+						</t:template>
+					</t:Column>
+				</t:columns>
+				<t:rowMode>
+                    <rowmodes:Interactive rowCount="16"/> <!--Fixed, Auto, Interactive가 있음-->
+                </t:rowMode>
+			</t:Table>
+		</content>
+	</Page>
+</mvc:View>
